@@ -49,6 +49,13 @@ func main() {
 	}
 
 	fmt.Println(mult)
+
+	file, err := os.Create("output.txt")
+	checkErr(err)
+	defer file.Close()
+
+	file.WriteString(strconv.Itoa(mult))
+	checkErr(err)
 }
 
 func frequency_counter(freqMap map[int]int) int {
